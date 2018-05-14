@@ -70,9 +70,9 @@ configuration node and switch(es) to connect these nodes. In addition, the
 interconnection between these nodes could get complicated by the number of nodes
 in the implementation.
 
-![https://community.mellanox.com/servlet/JiveServlet/showImage/102-2443-33-136906/pastedImage_0.png](media/52f06ee5cbbd4c0c605bfe9aabfc64f7.png)
+![Discrete Node Implementation](images/Discrete_Node_Impl.png)
 
-Figure - Discrete Component Implementation (source - Mellanox)
+Figure 1 - Discrete Component Implementation (source - Mellanox)
 
 As shown in Figure 2, Aparna SNAPS OpenStack implementation consists of one
 Aparna µCloud 4015 system with the required number of controller, compute and
