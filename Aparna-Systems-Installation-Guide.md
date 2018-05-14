@@ -70,9 +70,9 @@ configuration node and switch(es) to connect these nodes. In addition, the
 interconnection between these nodes could get complicated by the number of nodes
 in the implementation.
 
-![https://community.mellanox.com/servlet/JiveServlet/showImage/102-2443-33-136906/pastedImage_0.png](media/52f06ee5cbbd4c0c605bfe9aabfc64f7.png)
+![Discrete Node Implementation](images/Discrete_Node_Impl.png)
 
-Figure - Discrete Component Implementation (source - Mellanox)
+Figure 1 - Discrete Component Implementation (source - Mellanox)
 
 As shown in Figure 2, Aparna SNAPS OpenStack implementation consists of one
 Aparna µCloud 4015 system with the required number of controller, compute and
@@ -81,9 +81,9 @@ connections among these nodes are embedded in the system. The external
 components are the two switches – one for Fabric Module and PXE and one share
 site switch for OpenStack data and management interfaces.
 
-![](media/0a64aa0ae1340c86831944e7c41b3fcc.png)
+![Aparna SNAPS Implementation](images/Aparna_SNAPS_Impl.png)
 
-Figure - Aparna SNAPS Implementation Configuration
+Figure 2 - Aparna SNAPS Implementation Configuration
 
 4015 – System Setup using an external server as a configuration node for SNAPS Boot
 ===================================================================================
@@ -373,7 +373,7 @@ Enable PXE Boot Capability to Legacy
 Change the boot order to make sure slot 0000 or slot 0001 is the first in the
 network boot section depending on the Switch slot.
 
-![](media/a5e44ea6f701418f16555f6f6c47ec60.png)
+![Change boot order](images/Change_boot_order.png)
 
 ### SR-IOV Enable
 
@@ -384,7 +384,7 @@ network boot section depending on the Switch slot.
 Desired Boot order – bootable OS disk first and then network boot devices in the
 order required
 
-![](media/52c1c9287ef7c31ebe9fab43befcb39e.png)
+![Desired boot order](images/Desired_boot_order.png)
 
 SNAPS Boot
 ==========
@@ -505,4 +505,4 @@ Chassis Power Control: Reset
 After the boot, all the servers can be accessed via Firefox/iKVM console and
 they look as below:
 
-![](media/8240b10098844c8ee3255ff7b923419b.png)
+![Server console](images/Server_console.png)
