@@ -1,21 +1,7 @@
 © Copyright 2018 Aparna Systems
 
-The information contained in this manual is subject to change without notice.
-The only warranties for Aparna Systems products and services are set forth in
-the express warranty statements accompanying such products and services. Nothing
-herein should be construed as constituting an additional warranty. Aparna
-Systems shall not be liable for technical or editorial errors or omissions
-contained herein.
-
-Revision History
-
-| Revision | Date       | Revised By          | Description                                         |
-|----------|------------|---------------------|-----------------------------------------------------|
-| 0.8      | 2018/05/11 | Ramana Vakkalagadda | Split the document into Boot and OpenStack for Wiki |
-| 0.9      | 2018/05/11 | Ramana Vakkalagadda | SNAPS Boot on Aparna 4015                           |
-
-<br>SNAPS Boot on Aparna uCloud 4015
-====================================
+SNAPS Boot on Aparna uCloud 4015
+================================
 
 SNAPS from CableLabs consists of two steps - SNAPS Boot and SNAPS OpenStack to
 deploy OpenStack on bare metal nodes. These steps are adapted for use with
@@ -63,8 +49,8 @@ with 16GB RAM and 1 network interface is required. This machine must be able to
 reach the host nodes via IPMI. With Aparna Systems’ 4015 setup, an external
 server meeting the requirements of SNAPS is configured as shown in section 3.
 
-Networking Setup 
------------------
+Networking Setup
+----------------
 
 SNAPS OpenStack deployment requires 3 network interfaces – management, tenant
 and data. Tenant interface is an internal interface between the deployed nodes
@@ -95,7 +81,7 @@ connections among these nodes are embedded in the system. The external
 components are the two switches – one for Fabric Module and PXE and one share
 site switch for OpenStack data and management interfaces.
 
-![](media/3fc4b113610344673dba3de5a9387253.png)
+![](media/0a64aa0ae1340c86831944e7c41b3fcc.png)
 
 Figure - Aparna SNAPS Implementation Configuration
 
@@ -110,7 +96,7 @@ Figure - Aparna SNAPS Implementation Configuration
 Update to Ubuntu 16.04.0x Server edition as per the local network management
 guidelines.
 
-### Install Firefox ESR 
+### Install Firefox ESR
 
 Accessing the µServers from an external server requires Mozilla Firefox ESR
 version with Java Runtime version 8.
@@ -150,15 +136,15 @@ After installing the browser – make sure to add the external BMC IP Addresses 
 the three servers to the exception list in the file at
 \~/.java/deployment/security/exception.sites
 
-user\@server109:\~/.java/deployment/security\$ cat exception.sites
+>   *user\@server109:\~/.java/deployment/security\$ cat exception.sites*
 
-https://192.168.3.202
+>   *https://192.168.3.202*
 
-https://192.168.3.203
+>   *https://192.168.3.203*
 
-https://192.168.3.204
+>   *https://192.168.3.204*
 
-user\@server109:\~/.java/deployment/security\$
+>   *user\@server109:\~/.java/deployment/security\$*
 
 4015 - Preparation of Fabric Module
 -----------------------------------
@@ -167,7 +153,7 @@ Preparation of Fabric Module consists of 3 steps – a) Enable IP Forwarding b)
 Setup DHCP Relay c) Setting up of BMC Gateway for access by an external node.
 These are listed below.
 
-### Enable IP Forwarding 
+### Enable IP Forwarding
 
 Enable IP Forwarding to IPv4 in the networking services
 
@@ -248,7 +234,7 @@ Verify addresses are added
 
 ip a
 
-### DHCP Relay Setup 
+### DHCP Relay Setup
 
 This step allows the DHCP from µServers to be relayed to the DHCP server running
 on the configuration node.
@@ -329,7 +315,7 @@ example
 4015 - Preparation of µServer nodes (controller and compute) for SNAPS PXE boot
 -------------------------------------------------------------------------------
 
-### Collection of MAC addresses of BMCs 
+### Collection of MAC addresses of BMCs
 
 Collection of Mac addresses of BMCs is optional as in Aparna system they are in
 a different subnet (.13) and can be managed with IP addresses. Hosts.yaml file
@@ -337,20 +323,20 @@ has fields for the MAC addresses. These can be collected from the configuration
 node with the IPMITOOL with lan print. These will be used to fill in the
 hosts.yaml file later on.
 
-*user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.102 -U ADMIN -P ADMIN lan print
-\| grep "MAC Address"*
+user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.102 -U ADMIN -P ADMIN lan print
+\| grep "MAC Address"
 
-*MAC Address : e8:fd:90:00:00:95*
+MAC Address : e8:fd:90:00:00:95
 
-*user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan print
-\| grep "MAC Address"*
+user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan print
+\| grep "MAC Address"
 
-*MAC Address : e8:fd:90:00:00:8d*
+MAC Address : e8:fd:90:00:00:8d
 
-*user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.104 -U ADMIN -P ADMIN lan print
-\| grep "MAC Address"*
+user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.104 -U ADMIN -P ADMIN lan print
+\| grep "MAC Address"
 
-*MAC Address : e8:fd:90:00:00:78*
+MAC Address : e8:fd:90:00:00:78
 
 ### BIOS Settings
 
@@ -362,22 +348,22 @@ the local networking guidelines.
 
 Change to Legacy mode
 
-*Setup Utility -\> Advanced -\> H2O IPMI Configuration -\> Boot Option Support
--\> Enabled*
+Setup Utility -\> Advanced -\> H2O IPMI Configuration -\> Boot Option Support
+-\> Enabled
 
-*Setup Utility -\> Boot -\> Boot Type -\> Dual Boot Type*
+Setup Utility -\> Boot -\> Boot Type -\> Dual Boot Type
 
-*Setup Utility -\> Boot -\> Network Stack -\> Enabled*
+Setup Utility -\> Boot -\> Network Stack -\> Enabled
 
-*Setup Utility -\> Boot -\> PXE Boot capability -\> Legacy*
+Setup Utility -\> Boot -\> PXE Boot capability -\> Legacy
 
-*Setup Utility -\> Boot -\> Add Boot Options -\> Last*
+Setup Utility -\> Boot -\> Add Boot Options -\> Last
 
-*Setup Utility -\> Boot -\> Automatic Failover -\> Disabled*
+Setup Utility -\> Boot -\> Automatic Failover -\> Disabled
 
-*Setup Utility -\> Exit -\> Exit Saving Changes*
+Setup Utility -\> Exit -\> Exit Saving Changes
 
-*Yes*
+Yes
 
 Make bootable disk the first drive in the list of Legacy Hard Drive List by
 pressing F6 and F5 keys
@@ -400,8 +386,8 @@ order required
 
 ![](media/52c1c9287ef7c31ebe9fab43befcb39e.png)
 
-SNAPS Boot 
-===========
+SNAPS Boot
+==========
 
 Once the nodes are prepared for SNAPS-Boot, the process to boot these nodes
 follows the SNAPS Boot installation guide at:
@@ -416,7 +402,7 @@ user\@server109:\~/snaps-boot-master/
 
 ### SNAPS Installation Steps
 
-### Step 1 Download ubuntu16.04 server image 
+### Step 1 Download ubuntu16.04 server image
 
 Place it in folder snaps-boot/packages/images/. Use this download link for ISO:
 <http://releases.ubuntu.com/16.04/ubuntu-16.04.4-server-amd64.iso>.
@@ -429,7 +415,7 @@ cd packages/images
 
 wget http://releases.ubuntu.com/16.04/ubuntu-16.04.4-server-amd64.iso
 
-### Step 2 Modification of hosts.yaml file – complete file attached..
+### Step 2 Modification of hosts.yaml file
 
 Sample for one host.
 
@@ -469,11 +455,11 @@ Add the DHCP Relay configuration parameters to dhcp.conf file
 Edit - /etc/dhcp/dhcpd.conf to add the following lines before PXE booting the
 servers
 
->   *subnet 192.168.3.0 netmask 255.255.255.0 {*
+subnet 192.168.3.0 netmask 255.255.255.0 {
 
->   *\# range 192.168.3.244 192.168.3.245;*
+\# range 192.168.3.244 192.168.3.245;
 
->   *}*
+}
 
 ### 4015 - PXE Boot the servers
 
