@@ -109,13 +109,13 @@ apt remove firefox
 
 Install the ESR version of Firefox and java8
 ```
-echo "deb <http://ppa.launchpad.net/webupd8team/java/ubuntu> trusty main" \| tee
+echo "deb <http://ppa.launchpad.net/webupd8team/java/ubuntu> trusty main" | tee
 /etc/apt/sources.list.d/webupd8team-java.list
 
-echo "deb-src <http://ppa.launchpad.net/webupd8team/java/ubuntu> trusty main" \|
+echo "deb-src <http://ppa.launchpad.net/webupd8team/java/ubuntu> trusty main" |
 tee -a /etc/apt/sources.list.d/webupd8team-java.list
 
-echo oracle-java8-installer shared/accepted-oracle-license-v1-1 select true \|
+echo oracle-java8-installer shared/accepted-oracle-license-v1-1 select true |
 /usr/bin/debconf-set-selections
 
 apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys EEA14886
@@ -154,8 +154,9 @@ These are listed below.
 
 Enable IP Forwarding to IPv4 in the networking services
 ```
-root\@OcNOS:/\# echo 1 \> /proc/sys/net/ipv4/ip_forward
+root@OcNOS:/# echo 1 > /proc/sys/net/ipv4/ip_forward
 ```
+
 Update /etc/sysctl.conf file to enable Ipv4 IP Forwarding
 ```
 # Uncomment the next line to enable packet forwarding for IPv4
@@ -164,15 +165,15 @@ net.ipv4.ip_forward=1
 
 Add rules to iptables
 ```
-root\@OcNOS:\~\# iptables -t nat -A POSTROUTING -o eth0 -s 192.168.13.102 -j
+root@OcNOS:~# iptables -t nat -A POSTROUTING -o eth0 -s 192.168.13.102 -j
 SNAT --to-source 192.168.3.202
-root\@OcNOS:\~\# iptables -t nat -A PREROUTING -i eth0 -d 192.168.3.202 -j DNAT
+root@OcNOS:~# iptables -t nat -A PREROUTING -i eth0 -d 192.168.3.202 -j DNAT
 --to-destination 192.168.13.102
 ```
 
 Verify the rules exist in the iptables
 ```
-root\@OcNOS:\~\# iptables -t nat -L
+root@OcNOS:~# iptables -t nat -L
 Chain PREROUTING (policy ACCEPT)
 target prot opt source   destination
 DNAT   all  --  anywhere 192.168.3.202   to:192.168.13.102
@@ -209,7 +210,7 @@ Adding additional servers – add the following lines /etc/iptables/rules.ip4
 ```
 Restore IP Tables
 ```
-iptables-restore \< /etc/iptables/rules.v4
+iptables-restore < /etc/iptables/rules.v4
 ```
 Add external IP address of BMC address for Fabric module mgmt. port for IP
 Forwarding
@@ -296,14 +297,14 @@ has fields for the MAC addresses. These can be collected from the configuration
 node with the IPMITOOL with lan print. These will be used to fill in the
 hosts.yaml file later on.
 ```
-user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.102 -U ADMIN -P ADMIN lan print
-\| grep "MAC Address"
+user@snap-210:~$ sudo ipmitool -H 192.168.13.102 -U ADMIN -P ADMIN lan print
+| grep "MAC Address"
 MAC Address : e8:fd:90:00:00:95
-user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan print
-\| grep "MAC Address"
+user@snap-210:~$ sudo ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan print
+| grep "MAC Address"
 MAC Address : e8:fd:90:00:00:8d
-user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.104 -U ADMIN -P ADMIN lan print
-\| grep "MAC Address"
+user@snap-210:~$ sudo ipmitool -H 192.168.13.104 -U ADMIN -P ADMIN lan print
+| grep "MAC Address"
 MAC Address : e8:fd:90:00:00:78
 ```
 ### BIOS Settings
@@ -316,14 +317,14 @@ the local networking guidelines.
 
 Change to Legacy mode
 ```
-Setup Utility -\> Advanced -\> H2O IPMI Configuration -\> Boot Option Support
--\> Enabled
-Setup Utility -\> Boot -\> Boot Type -\> Dual Boot Type
-Setup Utility -\> Boot -\> Network Stack -\> Enabled
-Setup Utility -\> Boot -\> PXE Boot capability -\> Legacy
-Setup Utility -\> Boot -\> Add Boot Options -\> Last
-Setup Utility -\> Boot -\> Automatic Failover -\> Disabled
-Setup Utility -\> Exit -\> Exit Saving Changes
+Setup Utility -> Advanced -> H2O IPMI Configuration -> Boot Option Support
+-> Enabled
+Setup Utility -> Boot -> Boot Type -> Dual Boot Type
+Setup Utility -> Boot -> Network Stack -> Enabled
+Setup Utility -> Boot -> PXE Boot capability -> Legacy
+Setup Utility -> Boot -> Add Boot Options -> Last
+Setup Utility -> Boot -> Automatic Failover -> Disabled
+Setup Utility -> Exit -> Exit Saving Changes
 Yes
 ```
 Make bootable disk the first drive in the list of Legacy Hard Drive List by
@@ -338,7 +339,7 @@ network boot section depending on the Switch slot.
 
 ### SR-IOV Enable
 ```
-Setup Utility -\> Advanced -\> PCIe SR-IOV -\> Enabled
+Setup Utility -> Advanced -> PCIe SR-IOV -> Enabled
 ```
 ### Boot order
 
@@ -379,7 +380,7 @@ Sample for one host.
 
 | bind_host:               |                                      |
 |--------------------------|--------------------------------------|
-| \-                       |                                      |
+| -                       |                                      |
 | ip: "192.168.60.171"     | DHCP Address given at PXE boot       |
 | mac: "e8:fd:90:00:00:a3" | Host MAC Addresses – µServer or BIOS |
 
@@ -401,7 +402,7 @@ sudo reboot
 ```
 ### SNAPS - Step 4 - Configure PXE and DHCP server.
 ```
-sudo -i python \$PWD/iaas_launch.py -f \$PWD/conf/pxe_cluster/hosts.yaml -p
+sudo -i python $PWD/iaas_launch.py -f $PWD/conf/pxe_cluster/hosts.yaml -p
 ```
 ### 4015 – Step 4 addition - Update DHCP Configuration for DHCP Relay (for external config node only)
 
