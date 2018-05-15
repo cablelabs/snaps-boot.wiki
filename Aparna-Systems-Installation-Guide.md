@@ -153,84 +153,75 @@ These are listed below.
 ### Enable IP Forwarding
 
 Enable IP Forwarding to IPv4 in the networking services
-
+```
 root\@OcNOS:/\# echo 1 \> /proc/sys/net/ipv4/ip_forward
-
+```
 Update /etc/sysctl.conf file to enable Ipv4 IP Forwarding
-
-\# Uncomment the next line to enable packet forwarding for IPv4
-
+```
+# Uncomment the next line to enable packet forwarding for IPv4
 net.ipv4.ip_forward=1
+```
 
 Add rules to iptables
-
+```
 root\@OcNOS:\~\# iptables -t nat -A POSTROUTING -o eth0 -s 192.168.13.102 -j
 SNAT --to-source 192.168.3.202
-
 root\@OcNOS:\~\# iptables -t nat -A PREROUTING -i eth0 -d 192.168.3.202 -j DNAT
 --to-destination 192.168.13.102
+```
 
 Verify the rules exist in the iptables
-
+```
 root\@OcNOS:\~\# iptables -t nat -L
-
 Chain PREROUTING (policy ACCEPT)
-
-target prot opt source destination
-
-DNAT all -- anywhere 192.168.3.202 to:192.168.13.102
+target prot opt source   destination
+DNAT   all  --  anywhere 192.168.3.202   to:192.168.13.102
 
 Chain INPUT (policy ACCEPT)
-
 target prot opt source destination
 
 Chain OUTPUT (policy ACCEPT)
-
 target prot opt source destination
 
 Chain POSTROUTING (policy ACCEPT)
-
-target prot opt source destination
-
-SNAT all -- 192.168.13.102 anywhere to:192.168.3.202
+target prot opt source         destination
+SNAT   all  --  192.168.13.102 anywhere     to:192.168.3.202
+```
 
 Install tool to make iptables persistent
-
+```
 apt install iptables-persistent
+```
 
 Save IP tables
-
+```
 iptables-save
+```
 
 Adding additional servers – add the following lines /etc/iptables/rules.ip4
-
-\-A PREROUTING -d 192.168.3.203/32 -i eth0 -j DNAT --to-destination
+```
+-A PREROUTING -d 192.168.3.203/32 -i eth0 -j DNAT --to-destination
 192.168.13.103
-
-\-A POSTROUTING -s 192.168.13.103/32 -o eth0 -j SNAT --to-source 192.168.3.203
-
-\-A PREROUTING -d 192.168.3.204/32 -i eth0 -j DNAT --to-destination
+-A POSTROUTING -s 192.168.13.103/32 -o eth0 -j SNAT --to-source 192.168.3.203
+-A PREROUTING -d 192.168.3.204/32 -i eth0 -j DNAT --to-destination
 192.168.13.104
-
-\-A POSTROUTING -s 192.168.13.104/32 -o eth0 -j SNAT --to-source 192.168.3.204
-
+-A POSTROUTING -s 192.168.13.104/32 -o eth0 -j SNAT --to-source 192.168.3.204
+```
 Restore IP Tables
-
+```
 iptables-restore \< /etc/iptables/rules.v4
-
+```
 Add external IP address of BMC address for Fabric module mgmt. port for IP
 Forwarding
-
+```
 ip addr add 192.168.3.202 dev eth0
-
 ip addr add 192.168.3.203 dev eth0
-
 ip addr add 192.168.3.204 dev eth0
-
+```
 Verify addresses are added
-
+```
 ip a
-
+```
 ### DHCP Relay Setup
 
 This step allows the DHCP from µServers to be relayed to the DHCP server running
@@ -238,52 +229,41 @@ on the configuration node.
 
 Edit the /etc/default/isc-dhcp-relay file to allow the DHCP requests from
 µServers to be forwarded to the external configuration server
+```
+# What servers should the DHCP relay forward requests to?
+#SERVERS="127.0.0.1"
 
-\# What servers should the DHCP relay forward requests to?
-
-\#SERVERS="127.0.0.1"
-
-\# µServer’s dhcp requests will be forwarded to configuration server – external
+# µServer’s dhcp requests will be forwarded to configuration server – external
 server
-
 SERVERS="192.168.3.109"
 
-\# On what interfaces should the DHCP relay (dhrelay) serve DHCP requests?
-
+# On what interfaces should the DHCP relay (dhrelay) serve DHCP requests?
 INTERFACES="eth0 eth1"
+#INTERFACES="eth1"
 
-\#INTERFACES="eth1"
-
-\# Additional options that are passed to the DHCP relay daemon?
-
+# Additional options that are passed to the DHCP relay daemon?
 OPTIONS="-D"
-
+```
 Ensure isc-dhcp-relay is running
-
-root\@OcNOS:/\# systemctl start isc-dhcp-relay
-
-root\@OcNOS:/\# systemctl status -l isc-dhcp-relay
+```
+root@OcNOS:/# systemctl start isc-dhcp-relay
+root@OcNOS:/# systemctl status -l isc-dhcp-relay
 
 ● isc-dhcp-relay.service - LSB: DHCP relay
-
 Loaded: loaded (/etc/init.d/isc-dhcp-relay)
-
 Active: active (running) since Wed 2018-04-11 22:59:09 UTC; 2s ago
-
 Process: 24029 ExecStart=/etc/init.d/isc-dhcp-relay start (code=exited,
 status=0/SUCCESS)
-
 CGroup: /system.slice/isc-dhcp-relay.service
-
 └─24032 /usr/sbin/dhcrelay -q -D -i eth0 -i eth1 192.168.3.109
 
 Apr 11 22:59:09 OcNOS systemd[1]: Started LSB: DHCP relay.
-
+```
 ### Update of BMC Gateway address of deployment nodes
 
 This step allows the BMCs to be accessed from the external server by changing
 the BMC GW IP address
-
+```
 Ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan set defgw ipaddr 192.168.13.97
 (lower slot)
 
@@ -291,23 +271,19 @@ OR
 
 Ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan set defgw ipaddr 192.168.13.98
 (upper slot)
-
+```
 Sample configuration
-
-root\@OcNOS:/\# ipmitool -H 192.168.13.102 -U ADMIN -P ADMIN lan set 1 defgw
+```
+root@OcNOS:/# ipmitool -H 192.168.13.102 -U ADMIN -P ADMIN lan set 1 defgw
 ipaddr 192.168.13.98
-
-root\@OcNOS:/\# ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan set 1 defgw
+root@OcNOS:/# ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan set 1 defgw
 ipaddr 192.168.13.98
-
-root\@OcNOS:/\# ipmitool -H 192.168.13.104 -U ADMIN -P ADMIN lan set 1 defgw
+root@OcNOS:/# ipmitool -H 192.168.13.104 -U ADMIN -P ADMIN lan set 1 defgw
 ipaddr 192.168.13.98
-
+```
 After this step, the BMCs of servers can be accessed from the configuration node
 by running the Firefox ESR browser and providing the address as added above, for
-example
-
-<http://192.168.3.202> for the server in slot 2.
+example: <http://192.168.3.202> for the server in slot 2.
 
 4015 - Preparation of µServer nodes (controller and compute) for SNAPS PXE boot
 -------------------------------------------------------------------------------
@@ -319,22 +295,17 @@ a different subnet (.13) and can be managed with IP addresses. Hosts.yaml file
 has fields for the MAC addresses. These can be collected from the configuration
 node with the IPMITOOL with lan print. These will be used to fill in the
 hosts.yaml file later on.
-
+```
 user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.102 -U ADMIN -P ADMIN lan print
 \| grep "MAC Address"
-
 MAC Address : e8:fd:90:00:00:95
-
 user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.103 -U ADMIN -P ADMIN lan print
 \| grep "MAC Address"
-
 MAC Address : e8:fd:90:00:00:8d
-
 user\@snap-210:\~\$ sudo ipmitool -H 192.168.13.104 -U ADMIN -P ADMIN lan print
 \| grep "MAC Address"
-
 MAC Address : e8:fd:90:00:00:78
-
+```
 ### BIOS Settings
 
 BIOS settings of any uServer can be changed from the iKVM console program from
@@ -344,24 +315,17 @@ browser address bar – access using the local user/password provided according 
 the local networking guidelines.
 
 Change to Legacy mode
-
+```
 Setup Utility -\> Advanced -\> H2O IPMI Configuration -\> Boot Option Support
 -\> Enabled
-
 Setup Utility -\> Boot -\> Boot Type -\> Dual Boot Type
-
 Setup Utility -\> Boot -\> Network Stack -\> Enabled
-
 Setup Utility -\> Boot -\> PXE Boot capability -\> Legacy
-
 Setup Utility -\> Boot -\> Add Boot Options -\> Last
-
 Setup Utility -\> Boot -\> Automatic Failover -\> Disabled
-
 Setup Utility -\> Exit -\> Exit Saving Changes
-
 Yes
-
+```
 Make bootable disk the first drive in the list of Legacy Hard Drive List by
 pressing F6 and F5 keys
 
@@ -373,9 +337,9 @@ network boot section depending on the Switch slot.
 ![Change boot order](images/Change_boot_order.png)
 
 ### SR-IOV Enable
-
-*Setup Utility -\> Advanced -\> PCIe SR-IOV -\> Enabled*
-
+```
+Setup Utility -\> Advanced -\> PCIe SR-IOV -\> Enabled
+```
 ### Boot order
 
 Desired Boot order – bootable OS disk first and then network boot devices in the
@@ -394,24 +358,21 @@ follows the SNAPS Boot installation guide at:
 ### Download SNAPS Boot package from GIT
 
 Unzip snaps-boot-master.zip – creates a snaps-boot-master directory
-
-user\@server109:\~/snaps-boot-master/
-
+```
+user@server109:~/snaps-boot-master/
+```
 ### SNAPS Installation Steps
 
 ### Step 1 Download ubuntu16.04 server image
 
 Place it in folder snaps-boot/packages/images/. Use this download link for ISO:
 <http://releases.ubuntu.com/16.04/ubuntu-16.04.4-server-amd64.iso>.
-
+```
 cd snaps-boot/
-
 mkdir -p packages/images
-
 cd packages/images
-
 wget http://releases.ubuntu.com/16.04/ubuntu-16.04.4-server-amd64.iso
-
+```
 ### Step 2 Modification of hosts.yaml file
 
 Sample for one host.
@@ -427,37 +388,32 @@ Sample for one host.
 Go to directory snaps-boot-master/
 
 Run PreRequisite.sh as shown below:
-
+```
 sudo ./scripts/PreRequisite.sh
-
+```
 If you see failuers or errors. Update your software, remove obsolete packages
 and reboot your server.
-
+```
 sudo apt-get update
-
 sudo apt-get upgrade
-
 sudo apt-get auto-remove
-
 sudo reboot
-
+```
 ### SNAPS - Step 4 - Configure PXE and DHCP server.
-
+```
 sudo -i python \$PWD/iaas_launch.py -f \$PWD/conf/pxe_cluster/hosts.yaml -p
-
+```
 ### 4015 – Step 4 addition - Update DHCP Configuration for DHCP Relay (for external config node only)
 
 Add the DHCP Relay configuration parameters to dhcp.conf file
 
 Edit - /etc/dhcp/dhcpd.conf to add the following lines before PXE booting the
 servers
-
+```
 subnet 192.168.3.0 netmask 255.255.255.0 {
-
-\# range 192.168.3.244 192.168.3.245;
-
+# range 192.168.3.244 192.168.3.245;
 }
-
+```
 ### 4015 - PXE Boot the servers
 
 The default iaas_launch.py with -b options reboots which resets the BMC GW
@@ -468,37 +424,28 @@ During PXE boot, the disk parameters may need interaction to ensure proper drive
 is used for installation. Aparna uServer has 3 drive interfaces
 
 Use the commands below to PXE boot the servers.
-
-user\@server109:\~/snaps-boot-master\$ ipmitool -H 192.168.3.202 -U ADMIN -P
-ADMIN chassis bootdev pxe
+```
+user@server109:~/snaps-boot-master$ ipmitool -H 192.168.3.202 -U ADMIN -P ADMIN
+chassis bootdev pxe
+Set Boot Device to pxe
+user@server109:~/snaps-boot-master$ ipmitool -H 192.168.3.203 -U ADMIN -P ADMIN 
+chassis bootdev pxe
+Set Boot Device to pxe
+user@server109:~/snaps-boot-master$ ipmitool -H 192.168.3.204 -U ADMIN -P ADMIN
+chassis bootdev pxe
 
 Set Boot Device to pxe
 
-user\@server109:\~/snaps-boot-master\$ ipmitool -H 192.168.3.203 -U ADMIN -P
-ADMIN chassis bootdev pxe
-
-Set Boot Device to pxe
-
-user\@server109:\~/snaps-boot-master\$ ipmitool -H 192.168.3.204 -U ADMIN -P
-ADMIN chassis bootdev pxe
-
-Set Boot Device to pxe
-
-user\@server109:\~/snaps-boot-master\$ ipmitool -H 192.168.3.202 -U ADMIN -P
-ADMIN chassis power reset
-
+user@server109:~/snaps-boot-master$ ipmitool -H 192.168.3.202 -U ADMIN -P ADMIN
+chassis power reset
 Chassis Power Control: Reset
-
-user\@server109:\~/snaps-boot-master\$ ipmitool -H 192.168.3.203 -U ADMIN -P
-ADMIN chassis power reset
-
+user@server109:~/snaps-boot-master$ ipmitool -H 192.168.3.203 -U ADMIN -P ADMIN
+chassis power reset
 Chassis Power Control: Reset
-
-user\@server109:\~/snaps-boot-master\$ ipmitool -H 192.168.3.204 -U ADMIN -P
-ADMIN chassis power reset
-
+user@server109:~/snaps-boot-master$ ipmitool -H 192.168.3.204 -U ADMIN -P ADMIN
+chassis power reset
 Chassis Power Control: Reset
-
+```
 After the boot, all the servers can be accessed via Firefox/iKVM console and
 they look as below:
 
