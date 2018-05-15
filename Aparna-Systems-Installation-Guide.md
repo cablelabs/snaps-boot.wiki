@@ -103,11 +103,12 @@ version with Java Runtime version 8.
 
 Remove the current version of Firefox that comes installed to reduce the
 conflicts/issues
-
+```
 apt remove firefox
+```
 
 Install the ESR version of Firefox and java8
-
+```
 echo "deb <http://ppa.launchpad.net/webupd8team/java/ubuntu> trusty main" \| tee
 /etc/apt/sources.list.d/webupd8team-java.list
 
@@ -128,23 +129,19 @@ sudo add-apt-repository ppa:dirk-computer42/c42-backport
 apt-get install -y oracle-java8-installer
 
 apt-get install -y iceweasel
-
+```
 Accessing the three servers from the web browser just installed is possible
 after enabling the IP Forwarding step on the Fabric Module (4.2.1)
 
 After installing the browser – make sure to add the external BMC IP Addresses of
 the three servers to the exception list in the file at
 \~/.java/deployment/security/exception.sites
-
->   *user\@server109:\~/.java/deployment/security\$ cat exception.sites*
-
->   *https://192.168.3.202*
-
->   *https://192.168.3.203*
-
->   *https://192.168.3.204*
-
->   *user\@server109:\~/.java/deployment/security\$*
+```
+user@server109:~/.java/deployment/security$ cat exception.sites
+https://192.168.3.202
+https://192.168.3.203
+https://192.168.3.204
+```
 
 4015 - Preparation of Fabric Module
 -----------------------------------
