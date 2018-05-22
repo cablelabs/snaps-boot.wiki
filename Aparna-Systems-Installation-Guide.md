@@ -59,7 +59,7 @@ to the external world. However, the other two interfaces, management and data,
 are required to be connected to the external world. Two 40G/10G ports of the
 Fabric Module will be connected (either in the breakout mode or straight
 connection) to an external switch which in turn lets the host nodes and the
-configuration nodes talk to the outside world.
+configuration node talk to the outside world.
 
 Aparna SNAPS configuration compared with discrete node configuration
 ====================================================================
