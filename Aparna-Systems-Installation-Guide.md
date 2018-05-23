@@ -315,7 +315,12 @@ slot 2 at address 3.202 is done by providing the IP address 192.168.3.202 on the
 browser address bar – access using the local user/password provided according to
 the local networking guidelines.
 
-Change to Legacy mode
+### SR-IOV Enable
+```
+Setup Utility -> Advanced -> PCIe SR-IOV -> Enabled
+```
+
+### Change to Legacy mode
 ```
 Setup Utility -> Advanced -> H2O IPMI Configuration -> Boot Option Support
 -> Enabled
@@ -330,17 +335,13 @@ Yes
 Make bootable disk the first drive in the list of Legacy Hard Drive List by
 pressing F6 and F5 keys
 
-Enable PXE Boot Capability to Legacy
+### Enable PXE Boot Capability to Legacy
 
 Change the boot order to make sure slot 0000 or slot 0001 is the first in the
 network boot section depending on the Switch slot.
 
 ![Change boot order](images/Change_boot_order.png)
 
-### SR-IOV Enable
-```
-Setup Utility -> Advanced -> PCIe SR-IOV -> Enabled
-```
 ### Boot order
 
 Desired Boot order – bootable OS disk first and then network boot devices in the
