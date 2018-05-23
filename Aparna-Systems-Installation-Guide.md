@@ -319,7 +319,7 @@ Change to Legacy mode
 ```
 Setup Utility -> Advanced -> H2O IPMI Configuration -> Boot Option Support
 -> Enabled
-Setup Utility -> Boot -> Boot Type -> Dual Boot Type
+Setup Utility -> Boot -> Boot Type -> Legacy
 Setup Utility -> Boot -> Network Stack -> Enabled
 Setup Utility -> Boot -> PXE Boot capability -> Legacy
 Setup Utility -> Boot -> Add Boot Options -> Last
