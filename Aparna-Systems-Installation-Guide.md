@@ -135,7 +135,7 @@ after enabling the IP Forwarding step on the Fabric Module (4.2.1)
 
 After installing the browser – make sure to add the external BMC IP Addresses of
 the three servers to the exception list in the file at
-\~/.java/deployment/security/exception.sites
+\~/.java/deployment/security/exception.sites. Below is an example
 ```
 user@server109:~/.java/deployment/security$ cat exception.sites
 https://192.168.3.202
