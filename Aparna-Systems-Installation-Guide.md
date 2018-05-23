@@ -333,7 +333,8 @@ Setup Utility -> Exit -> Exit Saving Changes
 Yes
 ```
 Make bootable disk the first drive in the list of Legacy Hard Drive List by
-pressing F6 and F5 keys
+pressing F6 and F5 keys (please use the Virtual Keyboard or change the Options/Hot Key
+settings to make F5 key different for Ctrl-Alt-Del)
 
 ### Enable PXE Boot Capability to Legacy
 
