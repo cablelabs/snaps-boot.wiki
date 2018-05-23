@@ -382,6 +382,8 @@ wget http://releases.ubuntu.com/16.04/ubuntu-16.04.4-server-amd64.iso
 ```
 ### Step 2 Modification of hosts.yaml file
 
+Go to directory snaps-boot-master/conf/pxe_cluster
+
 Sample for one host.
 
 | bind_host:               |                                      |
