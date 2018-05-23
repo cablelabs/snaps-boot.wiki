@@ -360,7 +360,11 @@ follows the SNAPS Boot installation guide at:
 
 ### Download SNAPS Boot package from GIT
 
-Unzip snaps-boot-master.zip – creates a snaps-boot-master directory
+```
+wget https://github.com/cablelabs/snaps-boot/archive/master.zip
+```
+
+Unzip master.zip – creates a snaps-boot-master directory
 ```
 user@server109:~/snaps-boot-master/
 ```
