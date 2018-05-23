@@ -317,7 +317,7 @@ the local networking guidelines.
 
 ### SR-IOV Enable
 ```
-Setup Utility -> Advanced -> PCIe SR-IOV -> Enabled
+Setup Utility -> Advanced -> Peripheral Configuration -> PCIe SR-IOV -> Enabled
 ```
 
 ### Change to Legacy mode
