@@ -7,10 +7,31 @@ This article explains how to enable UEFI PXE boot for Mellanox NIC ConnectX-5, a
 
 # Steps
 * Download Mellanox Firmware Tools (MFT) package:
-    wget http://www.mellanox.com/downloads/MFT/mft-4.11.0-103-x86_64-deb.tgz
+```
+cd /tmp
 
+wget http://www.mellanox.com/downloads/MFT/mft-4.11.0-103-x86_64-deb.tgz
+```
+* Install Mellanox Firmware Tools (MFT) package:
+```
+tar -zxf mft-4.11.0-103-x86_64-deb.tgz
 
+cd mft-4.11.0-103-x86_64-deb
 
+apt-get install gcc make dkms
+
+./install.sh
+```
+* Obtain the MST device name:
+```
+mst start
+```
+The device name will be of the form: mt<dev_id>_pci{_cr0|conf0}, for example, mt4119_pciconf0.
+* Enable UEFI PXE Boot:
+```
+mlxconfig -d /dev/mst/mt4119_pciconf0 set EXP_ROM_UEFI_x86_ENABLE=True
+```
+Then press y to apply, and reboot the server to enable UEFI PXE boot for Mellanox ConnectX-5.
 
 # References
 http://www.mellanox.com/related-docs/prod_software/Mellanox_PreBoot_Drivers_User_Manual_v6.0.pdf
