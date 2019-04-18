@@ -1,0 +1,3 @@
+If you need to add files (e.g., post script file) to DRP (Digital Rebar Provisioning) web server at http://<drp-server-ip>:8091/, use "drpcli files upload <file-path> as <file-name>" command. After the command is run successfully, the file will be available at http://<drp-server-ip>:8091/files/<file-name>
+
+If you want to make it available at a different URL, e.g., http://<drp-server-ip>:8091/<file-name>, you'll need to use linux mv command to move the file from <DRP-install-dir>/tftpboot/files to <DRP-install-dir>/tftpboot directory.
